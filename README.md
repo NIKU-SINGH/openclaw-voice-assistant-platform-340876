@@ -14,9 +14,9 @@ flowchart LR
     api["FastAPI backend API (Uvicorn :3001)"]
   end
 
-  subgraph db_ws["Database workspace"]
+  subgraph db_ws["Database workspace (external repo)"]
     pg["PostgreSQL (:5000)"]
-    viz["DB visualizer (Express :3000)"]
+    viz["DB visualizer (Express :3000, external)"]
   end
 
   client -->|"HTTP requests"| api
