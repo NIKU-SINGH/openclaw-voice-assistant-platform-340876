@@ -2,6 +2,28 @@
 
 This repository contains the **OpenClaw Backend API** container. It provides a FastAPI service intended to expose REST APIs (and potentially WebSocket streaming) for a Siri-like voice assistant experience, including health checks and future expansion for authentication, user profiles, conversations, and analytics.
 
+## Architecture (Mermaid)
+
+The diagram below shows how the backend API container interacts with the frontend client and the database in a typical local development setup. The backend exposes HTTP endpoints for the client and connects to PostgreSQL for persistence.
+
+```mermaid
+flowchart LR
+  user["User"] --> client["Frontend client (web or mobile)"]
+
+  subgraph backend_ws["Backend workspace"]
+    api["FastAPI backend API (Uvicorn :3001)"]
+  end
+
+  subgraph db_ws["Database workspace"]
+    pg["PostgreSQL (:5000)"]
+    viz["DB visualizer (Express :3000)"]
+  end
+
+  client -->|"HTTP requests"| api
+  api -->|"SQL over TCP"| pg
+  viz -->|"SQL over TCP"| pg
+```
+
 ## Container
 
 The backend service code lives in:
@@ -38,7 +60,7 @@ uvicorn src.api.main:app --host 0.0.0.0 --port 3001 --reload
 
 ### Verify the API
 
-- Health check: `GET http://localhost:3001/` should return `{"message":"Healthy"}`
+- Health check: `GET http://localhost:3001/` should return `{\"message\":\"Healthy\"}`
 
 ## Environment variables
 
