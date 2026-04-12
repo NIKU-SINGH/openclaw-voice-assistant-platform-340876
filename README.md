@@ -11,15 +11,15 @@ flowchart LR
   user["User"] --> client["Frontend client (web or mobile)"]
 
   subgraph backend_ws["Backend workspace"]
-    api["FastAPI backend API (Uvicorn :3001)"]
+    api["Backend API (FastAPI/Uvicorn :3001)"]
   end
 
-  subgraph db_ws["Database workspace (external repo)"]
+  subgraph db_ws["Database workspace"]
     pg["PostgreSQL (:5000)"]
-    viz["DB visualizer (Express :3000, external)"]
+    viz["DB visualizer (Express :3000)"]
   end
 
-  client -->|"HTTP requests"| api
+  client -->|"HTTP (REST/WebSocket)"| api
   api -->|"SQL over TCP"| pg
   viz -->|"SQL over TCP"| pg
 ```
