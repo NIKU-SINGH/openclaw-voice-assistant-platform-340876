@@ -7,6 +7,9 @@ from pydantic import BaseModel, Field
 
 router = APIRouter(prefix="/history", tags=["history"])
 
+# Retention: keep at most this many messages per user
+MAX_MESSAGES = 100
+
 # user_id -> list of messages (oldest first)
 _STORE: Dict[str, List[dict]] = {}
 
@@ -31,7 +34,11 @@ def add_message(user_id: str, msg: MessageIn) -> dict:
         "text": msg.text,
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
-    _STORE.setdefault(user_id, []).append(entry)
+    msgs = _STORE.setdefault(user_id, [])
+    msgs.append(entry)
+    if len(msgs) > MAX_MESSAGES:
+        # Enforce retention limit
+        _STORE[user_id] = msgs[:MAX_MESSAGES]
     return entry
 
 
